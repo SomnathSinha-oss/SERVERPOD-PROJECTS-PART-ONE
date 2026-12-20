@@ -1,0 +1,10 @@
+class: IpAllocation
+table: ip_allocations
+database: sync
+fields:
+  subnetCidr: String
+  ipAddress: String, unique(per=[spaceId, subnetCidr])
+  nodeId: UuidValue?, relation(parent=lab_nodes, onDelete=Cascade)
+  allocationType: String
+  label: String
+  updatedAt: DateTime

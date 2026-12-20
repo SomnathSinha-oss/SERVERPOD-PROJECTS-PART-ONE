@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - recall_pod_client
+  - recall_pod_server
+  - recall_pod_flutter
+

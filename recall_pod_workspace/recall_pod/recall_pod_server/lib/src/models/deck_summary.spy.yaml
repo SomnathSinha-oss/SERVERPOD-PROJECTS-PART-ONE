@@ -1,0 +1,9 @@
+### Summary projection pairing a deck with its total and due card counts.
+class: DeckSummary
+fields:
+  ### The underlying deck record.
+  deck: Deck
+  ### Total number of flashcards belonging to the deck.
+  totalCards: int
+  ### Number of flashcards currently due for review.
+  dueCards: int

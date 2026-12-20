@@ -1,0 +1,24 @@
+### An answer to a doubt question inside a StudyPod Q&A space.
+class: DoubtAnswer
+table: doubt_answers
+database: sync
+fields:
+  ### Parent question this answer responds to.
+  questionId: UuidValue, relation(parent=doubt_questions, onDelete=Cascade, deferred)
+  ### Member who authored the answer.
+  authorId: UuidValue, relation(parent=study_members, onDelete=Cascade, deferred)
+  ### Answer body in Markdown supporting inline ($...$) and block ($$...$$) LaTeX.
+  bodyMarkdown: String
+  ### Net vote score (upvotes minus downvotes).
+  voteScore: int, default=0
+  ### Whether this answer is currently accepted as the solution.
+  isAccepted: bool, default=false
+  ### Timestamp when the answer was created.
+  createdAt: DateTime, default=now
+  ### Timestamp when the answer was last updated.
+  updatedAt: DateTime, default=now
+indexes:
+  doubt_answers_question_idx:
+    fields: questionId
+  doubt_answers_author_idx:
+    fields: authorId

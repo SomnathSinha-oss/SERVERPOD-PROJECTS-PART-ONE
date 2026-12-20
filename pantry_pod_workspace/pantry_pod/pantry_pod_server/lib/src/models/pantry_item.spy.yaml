@@ -1,0 +1,21 @@
+### A synced pantry inventory item tracked in the user's space.
+class: PantryItem
+table: pantry_items
+database: sync
+fields:
+  ### Display name of the pantry item.
+  name: String
+  ### Lowercase trimmed canonical name (unique per space).
+  normalizedName: String, unique(per=spaceId)
+  ### Current quantity available in the pantry.
+  quantity: double
+  ### Measurement unit: g, kg, ml, l, tsp, tbsp, cup, or pcs.
+  unit: String
+  ### Grocery aisle: Produce, Dairy, Pantry, Spices, Protein, Bakery, or Other.
+  aisle: String
+  ### Quantity at or below which the item triggers a low-stock warning.
+  lowStockThreshold: double, default=1.0
+  ### Optional expiration timestamp for spoilage alerts.
+  expiresAt: DateTime?
+  ### Timestamp when the pantry item was last updated.
+  updatedAt: DateTime

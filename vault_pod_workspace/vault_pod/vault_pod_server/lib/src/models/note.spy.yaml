@@ -1,0 +1,9 @@
+class: Note
+table: notes
+database: sync
+fields:
+  title: String
+  content: String
+  isPinned: bool, default=false
+  createdAt: DateTime
+  updatedAt: DateTime

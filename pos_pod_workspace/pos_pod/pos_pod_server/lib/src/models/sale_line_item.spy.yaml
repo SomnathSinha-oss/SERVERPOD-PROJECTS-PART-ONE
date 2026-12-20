@@ -1,0 +1,12 @@
+class: SaleLineItem
+table: sale_line_items
+database: sync
+fields:
+  invoiceId: UuidValue, relation(parent=sale_invoices, onDelete=Cascade, deferred)
+  skuId: UuidValue, relation(parent=product_skus, onDelete=Cascade, deferred)
+  skuCode: String
+  productName: String
+  quantity: int
+  unitPrice: double
+  taxRatePercent: double
+  lineTotal: double

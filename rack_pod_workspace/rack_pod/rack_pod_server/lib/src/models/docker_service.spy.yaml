@@ -1,0 +1,13 @@
+class: DockerService
+table: docker_services
+database: sync
+fields:
+  nodeId: UuidValue, relation(parent=lab_nodes, onDelete=Cascade, deferred)
+  serviceName: String
+  containerImage: String
+  hostPort: int
+  containerPort: int
+  protocol: String, default='tcp'
+  status: String
+  composePath: String?
+  updatedAt: DateTime

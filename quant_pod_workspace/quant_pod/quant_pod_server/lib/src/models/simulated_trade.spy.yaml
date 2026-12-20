@@ -1,0 +1,25 @@
+### Individual simulated trade ledger entry produced by a backtest run.
+class: SimulatedTrade
+table: simulated_trades
+database: sync
+fields:
+  ### Foreign key to the parent backtest run.
+  runId: UuidValue, relation(parent=backtest_runs, onDelete=Cascade, deferred)
+  ### Entry bar date or timestamp string.
+  entryDate: String
+  ### Exit bar date or timestamp string.
+  exitDate: String
+  ### Position direction: long or short.
+  side: String
+  ### Simulated execution price at entry.
+  entryPrice: double
+  ### Simulated execution price at exit.
+  exitPrice: double
+  ### Position quantity or units traded.
+  quantity: double
+  ### Net profit or loss in currency units after fees.
+  pnlAmount: double
+  ### Net percentage return for this trade.
+  pnlPct: double
+  ### Reason the position was closed: signal, stop_loss, take_profit, or end_of_data.
+  exitReason: String

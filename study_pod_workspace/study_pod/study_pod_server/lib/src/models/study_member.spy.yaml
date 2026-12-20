@@ -1,0 +1,21 @@
+### A member profile inside a StudyPod space.
+class: StudyMember
+table: study_members
+database: sync
+fields:
+  ### Full display name shown on questions, answers, and leaderboards.
+  displayName: String
+  ### Unique member handle within the space (e.g. `@arjun_ece`).
+  handle: String, unique(per=spaceId)
+  ### Academic department: ECE, CSE, Mathematics, Physics, or General.
+  department: String
+  ### Cumulative reputation points earned in this space.
+  reputationPoints: int, default=0
+  ### Total answers authored by this member marked as accepted.
+  acceptedCount: int, default=0
+  ### Total doubt questions posted by this member.
+  questionsCount: int, default=0
+  ### Total answers posted by this member.
+  answersCount: int, default=0
+  ### Timestamp when the member joined the space.
+  createdAt: DateTime, default=now

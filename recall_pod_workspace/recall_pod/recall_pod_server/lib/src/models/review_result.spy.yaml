@@ -1,0 +1,7 @@
+### Response returned after submitting a flashcard review.
+class: ReviewResult
+fields:
+  ### Updated flashcard with recalculated SM-2 scheduling fields.
+  flashcard: Flashcard
+  ### Updated user study streak after recording the review.
+  streak: UserStreak

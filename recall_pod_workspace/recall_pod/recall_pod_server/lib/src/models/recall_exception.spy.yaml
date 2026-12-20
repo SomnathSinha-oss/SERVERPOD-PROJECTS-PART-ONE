@@ -1,0 +1,5 @@
+### Domain exception returned to clients on invalid input or missing entities.
+exception: RecallException
+fields:
+  ### Human-readable description of the error.
+  message: String

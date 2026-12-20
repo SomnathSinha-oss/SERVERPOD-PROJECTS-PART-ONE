@@ -1,0 +1,10 @@
+class: MaintenanceLog
+table: maintenance_logs
+database: sync
+fields:
+  nodeId: UuidValue, relation(parent=lab_nodes, onDelete=Cascade, deferred)
+  logType: String
+  timestamp: DateTime
+  downtimeMinutes: int, default=0
+  actor: String
+  details: String

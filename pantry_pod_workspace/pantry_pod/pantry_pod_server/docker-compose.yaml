@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: pantry_pod
+      POSTGRES_PASSWORD: "f_BjPNI0lgKjYpnFsTJ4kvA8qgz3YGBV"
+    volumes:
+      - pantry_pod_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: pantry_pod_test
+      POSTGRES_PASSWORD: "jCcybnVFtdf6TsQruPO8qPPVCKbVBh-r"
+    volumes:
+      - pantry_pod_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  pantry_pod_data:
+  pantry_pod_test_data:

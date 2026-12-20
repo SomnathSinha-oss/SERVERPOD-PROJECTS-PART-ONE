@@ -1,0 +1,23 @@
+### A vessel or aircraft GPS telemetry observation point.
+class: TelemetryPoint
+table: telemetry_points
+fields:
+  ### Unique identifier for the vessel or aircraft.
+  vesselId: String
+  ### UTC timestamp when the telemetry point was recorded.
+  timestamp: DateTime
+  ### Reported latitude in decimal degrees.
+  latitude: double
+  ### Reported longitude in decimal degrees.
+  longitude: double
+  ### Speed reported by the vessel or aircraft in knots.
+  reportedSpeedKnots: double
+  ### Heading reported in degrees clockwise from true north (0-360).
+  headingDegrees: double
+  ### Whether this telemetry point was flagged as spoofed.
+  isSpoofed: bool
+  ### Dead-reckoning drift distance in meters from expected position.
+  driftMeters: double
+indexes:
+  telemetry_points_vessel_timestamp_idx:
+    fields: vesselId, timestamp

@@ -1,0 +1,25 @@
+### A historical market OHLCV or operational time-series CSV dataset stored locally and synced via Serverpod CRDT.
+class: CsvDataset
+table: csv_datasets
+database: sync
+fields:
+  ### Display name for the dataset, unique per sync space.
+  name: String, unique(per=spaceId)
+  ### Market ticker or operational metric symbol (e.g. NIFTY50, BTC-USD, OPS-THROUGHPUT).
+  symbol: String
+  ### Dataset schema classification: market_ohlcv or operational_series.
+  datasetType: String
+  ### Number of parsed data rows in the CSV payload.
+  rowCount: int
+  ### First timestamp or date string in the dataset.
+  dateRangeStart: String
+  ### Last timestamp or date string in the dataset.
+  dateRangeEnd: String
+  ### JSON-encoded array of detected CSV column header names.
+  columnsJson: String
+  ### Raw CSV text payload for local offline strategy simulation.
+  rawCsvContent: String
+  ### Timestamp when the dataset was created.
+  createdAt: DateTime
+  ### Timestamp when the dataset was last modified.
+  updatedAt: DateTime

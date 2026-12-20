@@ -1,0 +1,11 @@
+class: HabitMilestone
+table: habit_milestones
+database: sync
+fields:
+  habitId: UuidValue, relation(parent=habits, onDelete=Cascade, deferred)
+  milestoneType: String
+  achievedAt: DateTime, default=now
+indexes:
+  habit_milestone_space_habit_type_idx:
+    fields: spaceId, habitId, milestoneType
+    unique: true

@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - study_pod_client
+  - study_pod_server
+  - study_pod_flutter
+

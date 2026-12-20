@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: recall_pod
+      POSTGRES_PASSWORD: "DXbR-cK7Y4YMjj_iVmWPnWda6Stsi-8s"
+    volumes:
+      - recall_pod_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: recall_pod_test
+      POSTGRES_PASSWORD: "Cwg3fgOqgZ1qCinm9LPepPGwvU403Ctk"
+    volumes:
+      - recall_pod_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  recall_pod_data:
+  recall_pod_test_data:

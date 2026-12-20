@@ -1,0 +1,17 @@
+class: Habit
+table: habits
+database: sync
+fields:
+  title: String
+  description: String?
+  category: String
+  colorHex: String, default='#00FF66'
+  iconName: String?
+  scheduleType: String
+  targetPerPeriod: int, default=1
+  targetWeekdays: String?
+  freezeAllowancePerMonth: int, default=2
+  isArchived: bool, default=false
+  sortOrder: int, default=0
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now

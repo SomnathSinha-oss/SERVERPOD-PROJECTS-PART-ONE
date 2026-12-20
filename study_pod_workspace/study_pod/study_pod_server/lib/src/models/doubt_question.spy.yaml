@@ -1,0 +1,32 @@
+### A doubt question posted in a StudyPod Q&A space.
+class: DoubtQuestion
+table: doubt_questions
+database: sync
+fields:
+  ### Member who authored the question.
+  authorId: UuidValue, relation(parent=study_members, onDelete=Cascade, deferred)
+  ### Concise summary title of the doubt.
+  title: String
+  ### Question body in Markdown supporting inline ($...$) and block ($$...$$) LaTeX.
+  bodyMarkdown: String
+  ### Subject category: Analog Electronics, Signals & Systems, Algorithms, Calculus & Linear Algebra, Embedded Systems, or General.
+  subjectTag: String
+  ### Comma-separated topic tags for filtering and search.
+  tags: String
+  ### Net vote score (upvotes minus downvotes).
+  voteScore: int, default=0
+  ### Optional ID of the accepted DoubtAnswer (stored without FK to avoid circular dependency).
+  acceptedAnswerId: UuidValue?
+  ### Whether this doubt has an accepted answer and is marked resolved.
+  isResolved: bool, default=false
+  ### Timestamp when the question was created.
+  createdAt: DateTime, default=now
+  ### Timestamp when the question was last updated.
+  updatedAt: DateTime, default=now
+indexes:
+  doubt_questions_author_idx:
+    fields: authorId
+  doubt_questions_subject_idx:
+    fields: subjectTag
+  doubt_questions_resolved_idx:
+    fields: isResolved

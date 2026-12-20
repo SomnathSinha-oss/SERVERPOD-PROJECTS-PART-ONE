@@ -1,0 +1,14 @@
+class: SaleInvoice
+table: sale_invoices
+database: sync
+fields:
+  invoiceNumber: String, unique(per=spaceId)
+  customerName: String?
+  customerPhone: String?
+  paymentMethod: String
+  subtotal: double
+  taxTotal: double
+  discountAmount: double, default=0.0
+  grandTotal: double
+  dateKey: String
+  createdAt: DateTime, default=now

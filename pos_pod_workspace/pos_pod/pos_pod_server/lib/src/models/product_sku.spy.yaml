@@ -1,0 +1,15 @@
+class: ProductSku
+table: product_skus
+database: sync
+fields:
+  skuCode: String, unique(per=spaceId)
+  barcode: String, unique(per=spaceId)
+  name: String
+  category: String
+  unitPrice: double
+  costPrice: double
+  taxRatePercent: double, default=18.0
+  stockQuantity: int
+  lowStockThreshold: int, default=5
+  isActive: bool, default=true
+  updatedAt: DateTime, default=now

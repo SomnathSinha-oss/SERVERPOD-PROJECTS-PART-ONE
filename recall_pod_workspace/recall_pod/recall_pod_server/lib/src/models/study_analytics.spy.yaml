@@ -1,0 +1,7 @@
+### Study analytics payload combining streak stats with a 7-day review histogram.
+class: StudyAnalytics
+fields:
+  ### Current and longest streak along with lifetime review count.
+  streak: UserStreak
+  ### Map of UTC date keys ('YYYY-MM-DD') to review counts over the last 7 days.
+  dailyReviewCounts: Map<String, int>

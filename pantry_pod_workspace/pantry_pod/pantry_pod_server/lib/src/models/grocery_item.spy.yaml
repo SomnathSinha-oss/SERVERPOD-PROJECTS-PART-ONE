@@ -1,0 +1,23 @@
+### A synced smart grocery list item.
+class: GroceryItem
+table: grocery_items
+database: sync
+fields:
+  ### Display name of the grocery item.
+  name: String
+  ### Lowercase trimmed canonical name used for deduplication and pantry matching.
+  normalizedName: String
+  ### Quantity needed to purchase.
+  quantity: double
+  ### Measurement unit: g, kg, ml, l, tsp, tbsp, cup, or pcs.
+  unit: String
+  ### Grocery aisle: Produce, Dairy, Pantry, Spices, Protein, Bakery, or Other.
+  aisle: String
+  ### Optional source recipe ID if generated from a recipe.
+  sourceRecipeId: UuidValue?, relation(parent=recipes, onDelete=Cascade)
+  ### Whether the item has been checked off during shopping.
+  isChecked: bool, default=false
+  ### Timestamp when the grocery item was created.
+  createdAt: DateTime
+  ### Timestamp when the grocery item was last updated.
+  updatedAt: DateTime

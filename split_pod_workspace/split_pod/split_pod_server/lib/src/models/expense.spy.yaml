@@ -1,0 +1,19 @@
+### A logged expense inside a group, supporting offline receipt notes and images.
+class: Expense
+table: expenses
+database: sync
+fields:
+  groupId: UuidValue, relation(parent=expense_groups, onDelete=Cascade, deferred)
+  paidByMemberId: UuidValue, relation(parent=group_members, onDelete=Cascade, deferred)
+  title: String
+  amountCents: int
+  category: String
+  splitType: String
+  receiptNote: String?
+  receiptImageBase64: String?
+  incurredAt: DateTime, default=now
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  expense_group_incurred_idx:
+    fields: groupId, incurredAt

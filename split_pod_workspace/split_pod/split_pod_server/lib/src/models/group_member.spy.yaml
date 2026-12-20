@@ -1,0 +1,13 @@
+### A member belonging to an expense group.
+class: GroupMember
+table: group_members
+database: sync
+fields:
+  groupId: UuidValue, relation(parent=expense_groups, onDelete=Cascade, deferred)
+  displayName: String
+  email: String?
+  avatarColorHex: String?
+indexes:
+  group_member_space_group_name_idx:
+    fields: spaceId, groupId, displayName
+    unique: true

@@ -1,0 +1,15 @@
+### Historical log entry for an individual flashcard review.
+class: ReviewLog
+table: review_logs
+fields:
+  ### Foreign key referencing the reviewed flashcard.
+  flashcardId: int, relation(parent=flashcards, onDelete=Cascade)
+  ### SM-2 recall quality rating (e.g., 1=Again, 2=Hard, 3=Good, 4=Easy or 0-5).
+  quality: int
+  ### Timestamp when the review was submitted (UTC).
+  reviewedAt: DateTime
+indexes:
+  review_log_flashcard_idx:
+    fields: flashcardId
+  review_log_reviewed_at_idx:
+    fields: reviewedAt

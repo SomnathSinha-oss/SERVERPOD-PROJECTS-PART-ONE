@@ -1,0 +1,23 @@
+### A single spaced-repetition flashcard scheduled via the SM-2 algorithm.
+class: Flashcard
+table: flashcards
+fields:
+  ### Foreign key referencing the parent deck.
+  deckId: int, relation(parent=decks, onDelete=Cascade)
+  ### The question or prompt shown on the front of the card.
+  front: String
+  ### The answer or explanation shown on the back of the card.
+  back: String
+  ### SM-2 easiness factor (minimum 1.3, starts at 2.5).
+  easeFactor: double, default=2.5
+  ### Current review interval in days.
+  intervalDays: int, default=0
+  ### Consecutive successful recall count.
+  repetitions: int, default=0
+  ### Next scheduled review timestamp (UTC).
+  nextReviewAt: DateTime
+indexes:
+  flashcard_deck_idx:
+    fields: deckId
+  flashcard_next_review_idx:
+    fields: nextReviewAt

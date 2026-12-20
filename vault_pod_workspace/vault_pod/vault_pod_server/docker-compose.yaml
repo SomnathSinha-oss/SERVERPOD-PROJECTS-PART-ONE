@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: vault_pod
+      POSTGRES_PASSWORD: "wEGjBdrHBbvIGFAmsAVgh7nZRWXrelbl"
+    volumes:
+      - vault_pod_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: vault_pod_test
+      POSTGRES_PASSWORD: "JhsvfM1AJ02FATrYWEHqRrJooa9h8hDd"
+    volumes:
+      - vault_pod_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  vault_pod_data:
+  vault_pod_test_data:

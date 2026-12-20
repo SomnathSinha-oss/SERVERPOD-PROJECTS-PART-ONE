@@ -1,0 +1,15 @@
+### Directed wikilink edge from a source Note to a target Note.
+### Serverpod CRDT does not allow a unique index solely over `spaceId` and
+### non-nullable FKs (no column can be renamed on conflict). Deduplicate link
+### rows by assigning a deterministic UUIDv5 `id` derived from `(sourceNoteId, targetNoteId)`.
+class: NoteLink
+table: note_links
+database: sync
+fields:
+  sourceNoteId: UuidValue, relation(parent=notes, onDelete=Cascade, deferred)
+  targetNoteId: UuidValue, relation(parent=notes, onDelete=Cascade, deferred)
+indexes:
+  note_link_space_source_target_idx:
+    fields: spaceId, sourceNoteId, targetNoteId
+  note_link_space_target_idx:
+    fields: spaceId, targetNoteId

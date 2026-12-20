@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - rack_pod_client
+  - rack_pod_server
+  - rack_pod_flutter
+

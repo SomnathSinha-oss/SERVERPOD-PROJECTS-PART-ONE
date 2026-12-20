@@ -1,0 +1,14 @@
+class: HabitCheckIn
+table: habit_check_ins
+database: sync
+fields:
+  habitId: UuidValue, relation(parent=habits, onDelete=Cascade, deferred)
+  dateKey: String
+  completedCount: int, default=1
+  isFrozen: bool, default=false
+  note: String?
+  loggedAt: DateTime, default=now
+indexes:
+  habit_check_in_space_habit_date_idx:
+    fields: spaceId, habitId, dateKey
+    unique: true

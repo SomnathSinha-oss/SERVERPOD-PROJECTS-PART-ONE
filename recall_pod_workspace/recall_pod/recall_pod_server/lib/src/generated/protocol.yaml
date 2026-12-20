@@ -1,0 +1,34 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+deck:
+  - getDecks:
+  - getDeck:
+  - createDeck:
+  - updateDeck:
+  - deleteDeck:
+  - getFlashcards:
+  - createFlashcard:
+  - updateFlashcard:
+  - deleteFlashcard:
+  - getDecksWithDueCounts:
+  - exportDeckToJson:
+  - importDeckFromJson:
+study:
+  - getDueCards:
+  - submitReview:
+  - getAnalytics:
+greeting:
+  - hello:

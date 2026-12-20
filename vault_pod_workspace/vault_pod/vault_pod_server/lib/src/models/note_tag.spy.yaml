@@ -1,0 +1,15 @@
+### Join table linking a Note to a Tag.
+### Serverpod CRDT does not allow a unique index solely over `spaceId` and
+### non-nullable FKs (no column can be renamed on conflict). Deduplicate join
+### rows by assigning a deterministic UUIDv5 `id` derived from `(noteId, tagId)`.
+class: NoteTag
+table: note_tags
+database: sync
+fields:
+  noteId: UuidValue, relation(parent=notes, onDelete=Cascade, deferred)
+  tagId: UuidValue, relation(parent=tags, onDelete=Cascade, deferred)
+indexes:
+  note_tag_space_note_tag_idx:
+    fields: spaceId, noteId, tagId
+  note_tag_space_tag_idx:
+    fields: spaceId, tagId

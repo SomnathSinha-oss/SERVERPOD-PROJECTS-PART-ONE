@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: rack_pod
+      POSTGRES_PASSWORD: "Z71er4C1O-HBbXgeVX-otga1hflJ59_R"
+    volumes:
+      - rack_pod_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: rack_pod_test
+      POSTGRES_PASSWORD: "mifc_wi-392G2L6Wvs6PPx9yN4a4oWEw"
+    volumes:
+      - rack_pod_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  rack_pod_data:
+  rack_pod_test_data:

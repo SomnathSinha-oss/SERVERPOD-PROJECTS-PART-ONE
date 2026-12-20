@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: quant_pod
+      POSTGRES_PASSWORD: "xBmTsl9noIWk4OzhXW__84pdNvdJGhXF"
+    volumes:
+      - quant_pod_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: quant_pod_test
+      POSTGRES_PASSWORD: "BiZnNlpIGxGcM0dqunSFxymVBnQqBxkc"
+    volumes:
+      - quant_pod_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  quant_pod_data:
+  quant_pod_test_data:

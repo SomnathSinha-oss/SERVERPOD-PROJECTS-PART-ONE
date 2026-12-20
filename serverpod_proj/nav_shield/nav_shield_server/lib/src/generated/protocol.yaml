@@ -1,0 +1,25 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+telemetry:
+  - ingestTelemetry:
+  - getRecentTelemetry:
+  - getActiveAlerts:
+  - simulateSpoofAttack:
+  - simulateScenario:
+  - clearTrack:
+  - syncLiveBalticShips:
+greeting:
+  - hello:

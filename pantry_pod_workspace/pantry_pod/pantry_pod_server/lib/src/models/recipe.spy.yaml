@@ -1,0 +1,25 @@
+### A synced recipe stored in the user's PantryPod vault.
+class: Recipe
+table: recipes
+database: sync
+fields:
+  ### Display title of the recipe (unique per space).
+  title: String, unique(per=spaceId)
+  ### Meal category: Breakfast, Lunch, Dinner, Snack, or Dessert.
+  category: String
+  ### Preparation time in minutes.
+  prepMinutes: int
+  ### Cooking time in minutes.
+  cookMinutes: int
+  ### Baseline serving count used when scaling ingredient quantities.
+  baseServings: int, default=2
+  ### Step-by-step preparation and cooking instructions.
+  instructions: String
+  ### Optional comma-separated tags (e.g., high-protein,quick,vegetarian).
+  tags: String?
+  ### Whether the recipe is pinned as a favorite.
+  isFavorite: bool, default=false
+  ### Timestamp when the recipe was created.
+  createdAt: DateTime
+  ### Timestamp when the recipe was last updated.
+  updatedAt: DateTime

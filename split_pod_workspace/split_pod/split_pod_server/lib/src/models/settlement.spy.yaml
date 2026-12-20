@@ -1,0 +1,14 @@
+### A recorded settlement payment between two members in a group.
+class: Settlement
+table: settlements
+database: sync
+fields:
+  groupId: UuidValue, relation(parent=expense_groups, onDelete=Cascade, deferred)
+  fromMemberId: UuidValue, relation(parent=group_members, onDelete=Cascade, deferred)
+  toMemberId: UuidValue, relation(parent=group_members, onDelete=Cascade, deferred)
+  amountCents: int
+  note: String?
+  settledAt: DateTime, default=now
+indexes:
+  settlement_group_settled_idx:
+    fields: groupId, settledAt

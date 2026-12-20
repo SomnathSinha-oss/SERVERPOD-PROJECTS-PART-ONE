@@ -1,0 +1,10 @@
+### A flashcard deck grouping related study cards.
+class: Deck
+table: decks
+fields:
+  ### The display title of the deck.
+  title: String
+  ### An optional summary describing the deck's topic.
+  description: String?
+  ### Timestamp when the deck was created (UTC).
+  createdAt: DateTime

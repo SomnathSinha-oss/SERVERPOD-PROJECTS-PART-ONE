@@ -1,0 +1,9 @@
+class: StockAdjustment
+table: stock_adjustments
+database: sync
+fields:
+  skuId: UuidValue, relation(parent=product_skus, onDelete=Cascade, deferred)
+  delta: int
+  reason: String
+  note: String?
+  createdAt: DateTime, default=now

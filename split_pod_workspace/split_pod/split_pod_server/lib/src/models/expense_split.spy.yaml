@@ -1,0 +1,16 @@
+### A single member's share of an expense.
+### Note: In Serverpod 4.2 offline sync, unique indexes cannot consist solely of
+### non-nullable foreign keys + spaceId (no renameable column for conflict repair).
+### Use a non-unique index for lookups and derive the row `id` via UUIDv5
+### (e.g. `Uuid().v5obj(expenseId.uuid, 'member:${memberId.uuid}')`) to deduplicate.
+class: ExpenseSplit
+table: expense_splits
+database: sync
+fields:
+  expenseId: UuidValue, relation(parent=expenses, onDelete=Cascade, deferred)
+  memberId: UuidValue, relation(parent=group_members, onDelete=Cascade, deferred)
+  owedCents: int
+  shareValue: double?
+indexes:
+  expense_split_space_expense_member_idx:
+    fields: spaceId, expenseId, memberId

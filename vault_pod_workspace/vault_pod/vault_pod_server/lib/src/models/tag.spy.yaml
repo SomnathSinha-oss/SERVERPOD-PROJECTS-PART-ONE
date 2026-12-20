@@ -1,0 +1,10 @@
+class: Tag
+table: tags
+database: sync
+fields:
+  name: String
+  colorHex: String?
+indexes:
+  tag_space_name_idx:
+    fields: spaceId, name
+    unique: true

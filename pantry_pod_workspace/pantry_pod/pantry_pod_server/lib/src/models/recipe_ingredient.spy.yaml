@@ -1,0 +1,19 @@
+### A synced ingredient line item belonging to a recipe.
+class: RecipeIngredient
+table: recipe_ingredients
+database: sync
+fields:
+  ### Parent recipe ID (deferred FK so out-of-order CRDT merges commit cleanly).
+  recipeId: UuidValue, relation(parent=recipes, onDelete=Cascade, deferred)
+  ### Display name of the ingredient.
+  name: String
+  ### Lowercase trimmed canonical name used for pantry and grocery matching.
+  normalizedName: String
+  ### Baseline quantity for the parent recipe's baseServings.
+  quantity: double
+  ### Measurement unit: g, kg, ml, l, tsp, tbsp, cup, or pcs.
+  unit: String
+  ### Grocery aisle: Produce, Dairy, Pantry, Spices, Protein, Bakery, or Other.
+  aisle: String
+  ### Optional prep or substitution notes.
+  notes: String?

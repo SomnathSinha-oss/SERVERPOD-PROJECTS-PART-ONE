@@ -1,0 +1,25 @@
+### An alert raised when GPS spoofing is detected for a vessel or aircraft.
+class: SpoofingAlert
+table: spoofing_alerts
+fields:
+  ### Unique identifier for the vessel or aircraft.
+  vesselId: String
+  ### UTC timestamp when the spoofing event was detected.
+  detectedAt: DateTime
+  ### Alert severity level: LOW, MEDIUM, or CRITICAL.
+  severity: String
+  ### Human-readable explanation of why spoofing was flagged.
+  reason: String
+  ### Implied speed between consecutive points in knots.
+  calculatedSpeedKnots: double
+  ### Dead-reckoning drift distance in meters.
+  driftMeters: double
+  ### Reported latitude associated with the alert.
+  latitude: double
+  ### Reported longitude associated with the alert.
+  longitude: double
+indexes:
+  spoofing_alerts_detected_at_idx:
+    fields: detectedAt
+  spoofing_alerts_vessel_idx:
+    fields: vesselId

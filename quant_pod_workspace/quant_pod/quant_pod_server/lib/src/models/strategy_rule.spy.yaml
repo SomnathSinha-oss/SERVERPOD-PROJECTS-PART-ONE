@@ -1,0 +1,19 @@
+### A configurable quantitative or operational simulation strategy rule stored locally and synced via Serverpod CRDT.
+class: StrategyRule
+table: strategy_rules
+database: sync
+fields:
+  ### Unique strategy name per sync space.
+  name: String, unique(per=spaceId)
+  ### Rule engine identifier: sma_crossover, rsi_mean_reversion, breakout_channel, or threshold_trigger.
+  ruleType: String
+  ### JSON-encoded map of tunable strategy parameters (periods, stops, fees, thresholds).
+  paramsJson: String
+  ### Starting portfolio capital for simulations.
+  initialCapital: double, default=100000.0
+  ### Percentage of available capital allocated per position.
+  positionSizePct: double, default=100.0
+  ### Optional human-readable notes describing the rule hypothesis.
+  description: String?
+  ### Timestamp when the strategy rule was last modified.
+  updatedAt: DateTime

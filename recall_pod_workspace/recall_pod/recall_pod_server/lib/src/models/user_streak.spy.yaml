@@ -1,0 +1,12 @@
+### Aggregate study streak and review count statistics.
+class: UserStreak
+table: user_streaks
+fields:
+  ### Current consecutive days with at least one completed review.
+  currentStreak: int, default=0
+  ### Highest consecutive-day study streak achieved.
+  longestStreak: int, default=0
+  ### Calendar date (UTC) of the most recent study session.
+  lastStudyDate: DateTime?
+  ### Lifetime count of flashcard reviews completed.
+  totalReviews: int, default=0

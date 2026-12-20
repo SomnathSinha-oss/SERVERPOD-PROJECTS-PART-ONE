@@ -1,0 +1,29 @@
+### Result summary and equity curve time-series for a single strategy backtest execution.
+class: BacktestRun
+table: backtest_runs
+database: sync
+fields:
+  ### Foreign key to the CSV dataset used in this run.
+  datasetId: UuidValue, relation(parent=csv_datasets, onDelete=Cascade, deferred)
+  ### Foreign key to the strategy rule executed in this run.
+  strategyId: UuidValue, relation(parent=strategy_rules, onDelete=Cascade, deferred)
+  ### Human-readable run identifier (e.g. BT-001), unique per sync space.
+  runCode: String, unique(per=spaceId)
+  ### Starting capital used for this backtest.
+  initialCapital: double
+  ### Ending portfolio equity after the final bar.
+  finalEquity: double
+  ### Total cumulative return percentage.
+  totalReturnPct: double
+  ### Maximum peak-to-trough drawdown percentage.
+  maxDrawdownPct: double
+  ### Annualized Sharpe ratio of the strategy equity curve.
+  sharpeRatio: double
+  ### Percentage of closed trades that finished profitable.
+  winRatePct: double
+  ### Total number of executed trades.
+  totalTrades: int
+  ### JSON-encoded array of equity curve points with date, equity, drawdownPct, and benchmark.
+  equityCurveJson: String
+  ### Timestamp when the backtest was executed.
+  executedAt: DateTime

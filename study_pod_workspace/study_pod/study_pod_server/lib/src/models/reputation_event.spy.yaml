@@ -1,0 +1,20 @@
+### Immutable reputation delta event recorded for a StudyPod member.
+class: ReputationEvent
+table: reputation_events
+database: sync
+fields:
+  ### Member whose reputation changed.
+  memberId: UuidValue, relation(parent=study_members, onDelete=Cascade, deferred)
+  ### Signed reputation point change (positive for awards, negative for downvotes).
+  delta: int
+  ### Reason code: question_upvote, answer_upvote, answer_accepted, accepted_bonus, or downvote.
+  reason: String
+  ### Target question or answer ID associated with this event.
+  targetId: UuidValue
+  ### Timestamp when the reputation event occurred.
+  createdAt: DateTime, default=now
+indexes:
+  reputation_events_member_idx:
+    fields: memberId
+  reputation_events_target_idx:
+    fields: targetId
